@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "content-studio",
+  "main": "worker.ts",
+  // Cloudflare's deploy runs this first.
+  "build": { "command": "npx opennextjs-cloudflare build" },
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Post reminders: checks once a minute for posts that are due and sends phone notifications.
+  "triggers": { "crons": ["* * * * *"] },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Your posts (Cloudflare D1). Created for you on the first deploy; the app makes its tables.
+  "d1_databases": [{ "binding": "DB", "database_name": "content-studio-db","database_id": "330d32bf-f5c9-4a2b-9afd-074156b9020a" }],
+  // Your videos and photos (Cloudflare R2). Created for you on the first deploy.
+  // Voice notes in the brain dump: speech to text with Cloudflare Workers AI (free daily allowance).
+  "ai": { "binding": "AI" },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "content-studio-media","preview_bucket_name": "content-studio-media" }]
+}
